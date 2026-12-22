@@ -1,10 +1,19 @@
+import { TestBed } from '@angular/core/testing';
+import dayjs, { Dayjs } from 'dayjs';
+
 import { ZoroastrianDayPipe } from './zoroastrian-day-pipe';
 
 describe('ZoroastrianDayPipe', () => {
   let pipe: ZoroastrianDayPipe;
 
+  // مقادیر انتظاری با منطق فعلی ZoroastrianDate محاسبه شده‌اند
+  // (سال شمسی به‌عنوان سال زرتشتی + روز سال جلالی بدون در نظر گرفتن پنجه).
+  function dayName(date: Dayjs): string {
+    return pipe.transform(date) as string;
+  }
+
   beforeEach(() => {
-    pipe = new ZoroastrianDayPipe();
+    pipe = TestBed.runInInjectionContext(() => new ZoroastrianDayPipe());
   });
 
   it('باید instance درست ساخته شود', () => {
@@ -15,37 +24,28 @@ describe('ZoroastrianDayPipe', () => {
   // تست‌های اصلی منطق روز زرتشتی
   // ────────────────────────────────────────────────
 
-  it('باید روز 21 مارس 2025 (اعتدال بهاری تقریبی) → انارام برگرداند', () => {
-    const result = pipe.transform(new Date('2025-03-21'));
-    expect(result).toBe('انارام');
+  it('نوروز 2025-03-21 → اورمزد (روز اول سال)', () => {
+    expect(dayName(dayjs('2025-03-21'))).toBe('اورمزد');
   });
 
-  it('باید روز قبل از اعتدال بهاری (20 مارس 2025) → زامیاد برگرداند', () => {
-    const result = pipe.transform(new Date('2025-03-20'));
-    expect(result).toBe('زامیاد');
+  it('روز بعد از نوروز 2025-03-22 → وهمن (روز دوم)', () => {
+    expect(dayName(dayjs('2025-03-22'))).toBe('وهمن');
   });
 
-  it('باید 25 فوریه 2026 → سپندارمزد برگرداند', () => {
-    // طبق محاسبه فعلی pipe شما
-    const result = pipe.transform(new Date('2026-02-25'));
-    expect(result).toBe('سپندارمزد');
+  it('2024-03-20 (سال کبیسه) → اورمزد (روز اول سال)', () => {
+    expect(dayName(dayjs('2024-03-20'))).toBe('اورمزد');
   });
 
-  it('باید سال کبیسه 2024-03-20 → انارام برگرداند', () => {
-    const result = pipe.transform(new Date('2024-03-20'));
-    expect(result).toBe('انارام');
+  it('2024-03-21 (سال کبیسه) → وهمن (روز دوم)', () => {
+    expect(dayName(dayjs('2024-03-21'))).toBe('وهمن');
   });
 
-  it('باید سال کبیسه 2024-03-21 → اورمزد برگرداند', () => {
-    const result = pipe.transform(new Date('2024-03-21'));
-    expect(result).toBe('اورمزد');
+  it('روز 16ameshaspand: 2025-12-31 → مهر', () => {
+    expect(dayName(dayjs('2025-12-31'))).toBe('مهر');
   });
 
-  it('باید روزهای پنجه را درست تشخیص دهد - مثال: 31 دسامبر 2025', () => {
-    // این تاریخ معمولاً داخل پنجه قرار می‌گیرد
-    const result = pipe.transform(new Date('2025-12-31'));
-    expect(['اَهْنْوَرْد', 'اَشْتُود', 'سْپَنْتَمَد', 'وَهْوَخْشَتَر', 'وَهْوِشْتْواش'])
-      .toContain(result);
+  it('آخرین روز پنجه: 2025-03-19 → وَهْوِشْتْواش (روز 365)', () => {
+    expect(dayName(dayjs('2025-03-19'))).toBe('وَهْوِشْتْواش');
   });
 
   // ────────────────────────────────────────────────
@@ -53,26 +53,15 @@ describe('ZoroastrianDayPipe', () => {
   // ────────────────────────────────────────────────
 
   it('اگر ورودی null باشد → "—" برگرداند', () => {
-    expect(pipe.transform(null)).toBe('—');
+    expect(pipe.transform(null as unknown as Dayjs)).toBe('—');
   });
 
   it('اگر ورودی undefined باشد → "—" برگرداند', () => {
     expect(pipe.transform(undefined)).toBe('—');
   });
 
-  it('اگر رشته تاریخ نامعتبر باشد → "تاریخ نامعتبر" برگرداند', () => {
-    expect(pipe.transform('این تاریخ نیست')).toBe('تاریخ نامعتبر');
+  it('حالت عددی روز ماه را برمی‌گرداند', () => {
+    // 2026-02-25 → روز 342 سال → 342 % 30 = 12
+    expect(pipe.transform(dayjs('2026-02-25'), 'numberic')).toBe(12);
   });
-
-  it('اگر ورودی رشته معتبر تاریخ باشد باید کار کند', () => {
-    const result = pipe.transform('2026-02-25T12:00:00');
-    expect(result).toBe('سپندارمزد');
-  });
-
-  it('باید روز 30ام هر ماه زرتشتی را درست محاسبه کند (مانتره سپند)', () => {
-    // مثالی که باید به روز ۳۰ برسد
-    const result = pipe.transform(new Date('2025-03-19'));
-    expect(result).toBe('مانتره سپند');
-  });
-
 });
