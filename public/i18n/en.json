@@ -5,5 +5,62 @@
   "solarDate": "Solar Date",
   "gregorianDate": "Gregorian Date",
   "yearProgress": "Year Progress",
-  "yearProgressLabel": "How much of the year has passed..."
+  "yearProgressLabel": "How much of the year has passed...",
+  "zoroastrianNames": {
+    "days": {
+      "1": "Ohrmazd",
+      "2": "Vohu Manah",
+      "3": "Asha Vahishta",
+      "4": "Khshathra Vairya",
+      "5": "Spenta Armaiti",
+      "6": "Haurvatat",
+      "7": "Ameretat",
+      "8": "Dae-pa Atar",
+      "9": "Atar",
+      "10": "Aban",
+      "11": "Hvar Khshaeta",
+      "12": "Mah",
+      "13": "Tishtrya",
+      "14": "Geush Urvan",
+      "15": "Dae-pa Mihr",
+      "16": "Mihr",
+      "17": "Sraosha",
+      "18": "Rashn",
+      "19": "Fravashi",
+      "20": "Verethraghna",
+      "21": "Ram",
+      "22": "Vat",
+      "23": "Dae-pa Din",
+      "24": "Din",
+      "25": "Ashi",
+      "26": "Arshtat",
+      "27": "Asman",
+      "28": "Zamyad",
+      "29": "Manthra Spenta",
+      "30": "Anaram"
+    },
+    "months": {
+      "1": "Fravashi",
+      "2": "Asha Vahishta",
+      "3": "Haurvatat",
+      "4": "Tishtrya",
+      "5": "Ameretat",
+      "6": "Khshathra Vairya",
+      "7": "Mihr",
+      "8": "Aban",
+      "9": "Atar",
+      "10": "Datosh",
+      "11": "Vohu Manah",
+      "12": "Spenta Armaiti"
+    },
+    "panje": {
+      "1": "Ahunvard",
+      "2": "Ashavad",
+      "3": "Spenta Mad",
+      "4": "Vohu Khshathra",
+      "5": "Vohu Ishya"
+    },
+    "unknown": "Unknown",
+    "panjeFallback": "Panje"
+  }
 }

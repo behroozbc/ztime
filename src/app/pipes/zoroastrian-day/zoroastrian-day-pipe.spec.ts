@@ -74,4 +74,5 @@ describe('ZoroastrianDayPipe', () => {
     const result = pipe.transform(new Date('2025-03-19'));
     expect(result).toBe('مانتره سپند');
   });
+
 });
