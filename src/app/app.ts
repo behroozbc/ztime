@@ -8,7 +8,7 @@ import { ZoroastrianDayPipe } from './pipes/zoroastrian-day/zoroastrian-day-pipe
 import dayjs, { Dayjs } from 'dayjs';
 import { DatejsPipe } from './pipes/persian-date/datejs-pipe';
 import { ZoroastrianDate } from './Services/zoroastrian-date';
-import { ZoroastrianMonthlyEvent } from './Services/zoroastrian-monthly-event';
+import { ZoroastrianDayEvent, ZoroastrianDayEventInfo } from './Services/zoroastrian-day-event';
 interface Day {
   number: number;
   isWeekend: boolean;
@@ -22,9 +22,11 @@ interface Day {
 })
 export class App {
   private zoroastrianDate = inject(ZoroastrianDate);
-  private zoroastrianMonthlyEvent = inject(ZoroastrianMonthlyEvent);
+  private zoroastrianDayEvent = inject(ZoroastrianDayEvent);
   private transloco = inject(TranslocoService);
   today: Dayjs = dayjs();
+  /** رویدادهای روز زرتشتیِ امروز به زبان فعال (مثل «نبر») */
+  dayEvents: ZoroastrianDayEventInfo[];
   /**
    *
    */
@@ -32,12 +34,14 @@ export class App {
   activeLang = this.transloco.getActiveLang();
   constructor () {
     this.yearProgressed = this.zoroastrianDate.getProgessedDays(this.today);
+    this.dayEvents = this.zoroastrianDayEvent.getEvents(this.today, this.activeLang);
     this.applyDirection(this.activeLang);
   }
 
   setLang(lang: string) {
     this.transloco.setActiveLang(lang);
     this.activeLang = lang;
+    this.dayEvents = this.zoroastrianDayEvent.getEvents(this.today, lang);
     this.applyDirection(lang);
   }
 

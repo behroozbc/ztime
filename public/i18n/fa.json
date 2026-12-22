@@ -6,6 +6,10 @@
   "gregorianDate": "تاریخ میلادی",
   "yearProgress": "وضعیت پیشرفت سال",
   "yearProgressLabel": "چقدر از سال گذشته ...",
+  "events": {
+    "nabar": "نبر",
+    "nabarDescription": "روز پرهیز از خوردن گوشت"
+  },
   "zoroastrianNames": {
     "days": {
       "1": "اورمزد",

@@ -2,10 +2,14 @@
   "title": "Zoroastrian Calendar",
   "zoroastrianDate": "Zoroastrian Date",
   "avestanNameTooltip": "This is an Avestan name.",
-  "solarDate": "Solar Date",
+  "solarDate": "Solar Hijri (Jalali) Date",
   "gregorianDate": "Gregorian Date",
   "yearProgress": "Year Progress",
   "yearProgressLabel": "How much of the year has passed...",
+  "events": {
+    "nabar": "Nabor",
+    "nabarDescription": "A day of abstaining from meat"
+  },
   "zoroastrianNames": {
     "days": {
       "1": "Ohrmazd",

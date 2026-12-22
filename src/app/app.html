@@ -57,6 +57,22 @@
           </div>
         </div>
       </div>
+      <!-- رویدادهای روز (نبر و ...) -->
+      @if (dayEvents.length) {
+        <div class="mt-4 flex flex-col items-center gap-3">
+          @for (event of dayEvents; track event.key) {
+            <div class="flex flex-col items-center gap-1">
+              <span class="inline-flex items-center gap-2 bg-amber-400/10 border border-amber-400/40
+                           text-amber-300 px-4 py-2 rounded-lg text-base font-semibold shadow-sm">
+                ✨ {{ event.name }}
+              </span>
+              @if (event.description) {
+                <p class="text-sm text-amber-200/70">{{ event.description }}</p>
+              }
+            </div>
+          }
+        </div>
+      }
       <!-- خورشیدی -->
       <div class="pb-6">
         <h2 class="text-xl font-semibold text-emerald-400 mb-4 flex items-center gap-2">
