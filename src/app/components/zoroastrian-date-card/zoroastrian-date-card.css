@@ -1,0 +1,39 @@
+:host {
+  display: block;
+}
+
+.featured-card {
+  padding: 32px;
+  text-align: center;
+}
+
+.numeric-date {
+  margin: 12px 0 4px;
+  font-size: clamp(2.35rem, 9vw, 4rem);
+  font-weight: 650;
+  letter-spacing: -0.045em;
+  line-height: 1.2;
+}
+
+.named-date {
+  margin-bottom: 0;
+  color: var(--mat-sys-on-surface-variant);
+  font-size: clamp(1rem, 3.5vw, 1.25rem);
+  font-weight: 500;
+}
+
+.event-name {
+  font-weight: 650;
+}
+
+.event-description {
+  color: var(--mat-sys-on-surface-variant);
+  font-size: 0.875rem;
+}
+
+@media (max-width: 640px) {
+  .featured-card {
+    padding: 20px;
+    border-radius: 18px;
+  }
+}

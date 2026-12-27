@@ -1,0 +1,16 @@
+<mat-card class="date-card progress-card">
+  <div class="progress-heading flex items-center justify-between gap-4">
+    <div class="section-heading mb-3">
+      <span class="date-symbol" aria-hidden="true">◌</span>
+      <h2>{{ 'yearProgress' | transloco }}</h2>
+    </div>
+    <span class="progress-value">{{ progress() }}%</span>
+  </div>
+  <p class="date-detail">{{ 'yearProgressLabel' | transloco }}</p>
+  <mat-progress-bar
+    class="year-progress mt-[18px] block overflow-hidden rounded-full"
+    mode="determinate"
+    [value]="progress()"
+    [attr.aria-label]="'yearProgress' | transloco">
+  </mat-progress-bar>
+</mat-card>

@@ -13,6 +13,11 @@ describe('App', () => {
           langs: {
             fa: {
               title: 'تقویم زرتشتیان',
+              calendarLabel: 'تقویم',
+              calendarDates: 'تاریخ‌های تقویم',
+              languageLabel: 'انتخاب زبان',
+              darkTheme: 'تم تیره',
+              lightTheme: 'تم روشن',
               events: {
                 nabar: 'نبر',
                 nabarDescription: 'روز پرهیز از خوردن گوشت',
@@ -24,6 +29,11 @@ describe('App', () => {
             },
             en: {
               title: 'Zoroastrian Calendar',
+              calendarLabel: 'Calendar',
+              calendarDates: 'Calendar dates',
+              languageLabel: 'Select language',
+              darkTheme: 'Dark theme',
+              lightTheme: 'Light theme',
               events: {
                 nabar: 'Nabor',
                 nabarDescription: 'A day of abstaining from meat',
@@ -63,8 +73,8 @@ describe('App', () => {
     await fixture.whenStable();
 
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('.text-violet-300')?.textContent).toContain('فروشی');
-    expect(compiled.querySelector('.text-violet-300')?.textContent).toContain('اورمزد');
+    expect(compiled.querySelector('.zoroastrian-name')?.textContent).toContain('فروشی');
+    expect(compiled.querySelector('.zoroastrian-name')?.textContent).toContain('اورمزد');
 
     const englishButton = Array.from(compiled.querySelectorAll('button'))
       .find((button) => button.textContent?.trim() === 'EN');
@@ -72,8 +82,8 @@ describe('App', () => {
     fixture.detectChanges();
     await fixture.whenStable();
 
-    expect(compiled.querySelector('.text-violet-300')?.textContent).toContain('Fravashi');
-    expect(compiled.querySelector('.text-violet-300')?.textContent).toContain('Ohrmazd');
+    expect(compiled.querySelector('.zoroastrian-name')?.textContent).toContain('Fravashi');
+    expect(compiled.querySelector('.zoroastrian-name')?.textContent).toContain('Ohrmazd');
   });
 
   it('should set document direction to rtl for Persian', () => {
@@ -103,5 +113,21 @@ describe('App', () => {
     expect(app.dayEvents).toEqual([
       { key: 'nabar', name: 'Nabor', description: 'A day of abstaining from meat' },
     ]);
+  });
+
+  it('should switch between light and dark themes', () => {
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    const compiled = fixture.nativeElement as HTMLElement;
+    const themeButton = compiled.querySelector<HTMLButtonElement>('.theme-toggle');
+
+    expect(compiled.querySelector('.app-shell')?.classList.contains('dark-theme')).toBe(false);
+    expect(themeButton?.textContent?.trim()).toBe('☾');
+    expect(themeButton?.getAttribute('aria-label')).toBe('تم تیره');
+    themeButton?.click();
+    fixture.detectChanges();
+    expect(compiled.querySelector('.app-shell')?.classList.contains('dark-theme')).toBe(true);
+    expect(themeButton?.textContent?.trim()).toBe('☼');
+    expect(themeButton?.getAttribute('aria-label')).toBe('تم روشن');
   });
 });

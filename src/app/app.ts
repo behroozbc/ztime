@@ -1,26 +1,27 @@
-import { CommonModule } from '@angular/common';
-import { Component, inject, ChangeDetectionStrategy, DestroyRef } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component, inject, ChangeDetectionStrategy, DestroyRef, signal } from '@angular/core';
 import { TranslocoModule, TranslocoService } from '@jsverse/transloco';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { map, switchMap } from 'rxjs';
-import { ZoroastrianYearPipe } from './pipes/zoroastrian-year/zoroastrian-year-pipe';
-import { ZoroastrianMonthPipe } from './pipes/zoroastrian-month/zoroastrian-month-pipe';
-import { ZoroastrianDayPipe } from './pipes/zoroastrian-day/zoroastrian-day-pipe';
 import dayjs, { Dayjs } from 'dayjs';
 import { DatejsPipe } from './pipes/persian-date/datejs-pipe';
 import { ZoroastrianDate } from './Services/zoroastrian-date';
 import { ZoroastrianDayEvent, ZoroastrianDayEventInfo } from './Services/zoroastrian-day-event';
-interface Day {
-  number: number;
-  isWeekend: boolean;
-}
+import { CalendarHeader } from './components/calendar-header/calendar-header';
+import { ZoroastrianDateCard } from './components/zoroastrian-date-card/zoroastrian-date-card';
+import { CalendarDateCard } from './components/calendar-date-card/calendar-date-card';
+import { YearProgressCard } from './components/year-progress-card/year-progress-card';
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, CommonModule, TranslocoModule, ZoroastrianYearPipe, ZoroastrianMonthPipe, ZoroastrianDayPipe, DatejsPipe,],
+  imports: [
+    TranslocoModule,
+    CalendarHeader,
+    ZoroastrianDateCard,
+    CalendarDateCard,
+    YearProgressCard,
+    DatejsPipe,
+  ],
   templateUrl: './app.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
-  styleUrl: './app.css'
+  changeDetection: ChangeDetectionStrategy.Eager
 })
 export class App {
   private zoroastrianDate = inject(ZoroastrianDate);
@@ -35,6 +36,8 @@ export class App {
    */
   yearProgressed = 0;
   activeLang = this.transloco.getActiveLang();
+  darkMode = signal(false);
+
   constructor () {
     this.yearProgressed = this.zoroastrianDate.getProgessedDays(this.today);
     this.transloco.langChanges$
@@ -54,6 +57,10 @@ export class App {
 
   setLang(lang: string) {
     this.transloco.setActiveLang(lang);
+  }
+
+  toggleTheme() {
+    this.darkMode.update((isDark) => !isDark);
   }
 
   private applyDirection(lang: string) {

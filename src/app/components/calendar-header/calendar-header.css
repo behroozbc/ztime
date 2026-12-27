@@ -1,0 +1,3 @@
+.language-switch button.selected {
+  background: var(--mat-sys-surface-container-high);
+}

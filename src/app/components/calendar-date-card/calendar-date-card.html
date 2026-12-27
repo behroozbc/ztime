@@ -1,0 +1,8 @@
+<mat-card class="date-card">
+  <div class="section-heading">
+    <span class="date-symbol" aria-hidden="true">{{ symbol() }}</span>
+    <h2>{{ heading() }}</h2>
+  </div>
+  <p class="date-value" [dir]="valueDirection()">{{ value() }}</p>
+  <p class="date-detail" [dir]="detailDirection()">{{ detail() }}</p>
+</mat-card>

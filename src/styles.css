@@ -1,11 +1,147 @@
-/* You can add global styles to this file, and also import other style files */
+@import '@angular/material/prebuilt-themes/azure-blue.css';
+@import 'tailwindcss';
 
-@import "tailwindcss";
 html,
 body {
-    height: 100%;
-    font-family: 'Vazirmatn UI', Roboto, "Helvetica Neue", sans-serif;
+  min-height: 100%;
+  margin: 0;
+  font-family: 'Vazirmatn UI', Roboto, 'Helvetica Neue', sans-serif;
 }
+
 html[lang="fa"] body {
-    font-family: 'Vazirmatn UI FD NL', Roboto, "Helvetica Neue", sans-serif;
+  font-family: 'Vazirmatn UI FD NL', Roboto, 'Helvetica Neue', sans-serif;
+}
+
+app-root {
+  display: block;
+  min-height: 100vh;
+}
+
+button,
+mat-card {
+  font-family: inherit;
+}
+
+app-root > .app-shell {
+  --mat-sys-primary: #222;
+  --mat-sys-on-primary: #fff;
+  --mat-sys-primary-container: #e8e8e8;
+  --mat-sys-on-primary-container: #171717;
+  --mat-sys-secondary: #404040;
+  --mat-sys-on-secondary: #fff;
+  --mat-sys-secondary-container: #ededed;
+  --mat-sys-on-secondary-container: #222;
+  --mat-sys-background: #f5f5f5;
+  --mat-sys-on-background: #171717;
+  --mat-sys-surface: #fafafa;
+  --mat-sys-surface-container-lowest: #fff;
+  --mat-sys-surface-container-low: #f8f8f8;
+  --mat-sys-surface-container: #f0f0f0;
+  --mat-sys-surface-container-high: #eaeaea;
+  --mat-sys-surface-container-highest: #e2e2e2;
+  --mat-sys-on-surface: #171717;
+  --mat-sys-on-surface-variant: #555;
+  --mat-sys-outline: #777;
+  --mat-sys-outline-variant: #d6d6d6;
+  --mat-progress-bar-active-indicator-color: #222;
+  --mat-progress-bar-track-color: #d6d6d6;
+}
+
+app-root > .app-shell.dark-theme {
+  --mat-sys-primary: #f2f2f2;
+  --mat-sys-on-primary: #171717;
+  --mat-sys-primary-container: #383838;
+  --mat-sys-on-primary-container: #f5f5f5;
+  --mat-sys-secondary: #d6d6d6;
+  --mat-sys-on-secondary: #171717;
+  --mat-sys-secondary-container: #303030;
+  --mat-sys-on-secondary-container: #f5f5f5;
+  --mat-sys-background: #101010;
+  --mat-sys-on-background: #f5f5f5;
+  --mat-sys-surface: #181818;
+  --mat-sys-surface-container-lowest: #181818;
+  --mat-sys-surface-container-low: #1d1d1d;
+  --mat-sys-surface-container: #242424;
+  --mat-sys-surface-container-high: #2c2c2c;
+  --mat-sys-surface-container-highest: #363636;
+  --mat-sys-on-surface: #f5f5f5;
+  --mat-sys-on-surface-variant: #c4c4c4;
+  --mat-sys-outline: #aaa;
+  --mat-sys-outline-variant: #454545;
+  --mat-progress-bar-active-indicator-color: #fff;
+  --mat-progress-bar-track-color: #555;
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--mat-sys-on-surface-variant);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+h1,
+h2,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  margin-bottom: 0;
+  font-size: clamp(1.25rem, 3vw, 1.65rem);
+  font-weight: 650;
+}
+
+.date-card {
+  padding: 24px;
+  border: 1px solid var(--mat-sys-outline-variant);
+  border-radius: 22px;
+  background: var(--mat-sys-surface-container-lowest);
+  color: var(--mat-sys-on-surface);
+  box-shadow: 0 4px 18px rgb(0 0 0 / 4%);
+}
+
+.section-heading {
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.section-heading h2 {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.date-symbol {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--mat-sys-surface-container);
+  font-size: 1.25rem;
+}
+
+.date-value {
+  margin-bottom: 5px;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.date-detail {
+  margin-bottom: 0;
+  color: var(--mat-sys-on-surface-variant);
+  font-size: 0.95rem;
+}
+
+@media (max-width: 640px) {
+  .date-card {
+    padding: 20px;
+    border-radius: 18px;
+  }
 }

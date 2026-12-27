@@ -1,0 +1,48 @@
+<header
+  class="mb-[22px] flex flex-col items-start justify-between gap-[18px] min-[641px]:mb-7 min-[641px]:flex-row min-[641px]:items-center min-[641px]:gap-6">
+  <div class="flex min-w-0 items-center gap-3.5">
+    <span
+      class="grid size-12 shrink-0 place-items-center rounded-2xl border border-[var(--mat-sys-outline-variant)] bg-[var(--mat-sys-surface-container-lowest)] text-[26px]"
+      aria-hidden="true">✦</span>
+    <div>
+      <p class="eyebrow">{{ 'calendarLabel' | transloco }}</p>
+      <h1 id="page-title">{{ 'title' | transloco }}</h1>
+    </div>
+  </div>
+
+  <div class="flex w-full flex-none items-center justify-between gap-2 min-[641px]:w-auto min-[641px]:gap-3">
+    <div
+      class="language-switch flex gap-0.5 rounded-full border border-[var(--mat-sys-outline-variant)] bg-[var(--mat-sys-surface-container-lowest)] p-[3px]"
+      role="group"
+      [attr.aria-label]="'languageLabel' | transloco">
+      <button
+        matButton="outlined"
+        class="min-w-12 border-transparent"
+        type="button"
+        [class.selected]="activeLang() === 'fa'"
+        [attr.aria-pressed]="activeLang() === 'fa'"
+        (click)="languageChange.emit('fa')">
+        فارسی
+      </button>
+      <button
+        matButton="outlined"
+        class="min-w-12 border-transparent"
+        type="button"
+        [class.selected]="activeLang() === 'en'"
+        [attr.aria-pressed]="activeLang() === 'en'"
+        (click)="languageChange.emit('en')">
+        EN
+      </button>
+    </div>
+
+    <button
+      matIconButton
+      class="theme-toggle size-11 shrink-0 rounded-full"
+      type="button"
+      [attr.aria-label]="(darkMode() ? 'lightTheme' : 'darkTheme') | transloco"
+      [attr.title]="(darkMode() ? 'lightTheme' : 'darkTheme') | transloco"
+      (click)="themeToggle.emit()">
+      <span class="text-[1.35rem] leading-none" aria-hidden="true">{{ darkMode() ? '☼' : '☾' }}</span>
+    </button>
+  </div>
+</header>

@@ -6,7 +6,7 @@ import { Dayjs } from 'dayjs';
 })
 export class DatejsPipe implements PipeTransform {
 
-  transform(value: Dayjs, format: string = "YYYY/MM/DD", calendar: 'jalali' | 'gregory' = "jalali", locale = "fa"): unknown {
+  transform(value: Dayjs, format: string = "YYYY/MM/DD", calendar: 'jalali' | 'gregory' = "jalali", locale = "fa"): string {
     return value.calendar(calendar).locale(locale).format(format);
   }
 

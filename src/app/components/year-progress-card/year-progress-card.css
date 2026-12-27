@@ -1,0 +1,14 @@
+:host {
+  display: block;
+}
+
+.progress-value {
+  font-size: 1.1rem;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.year-progress {
+  --mat-progress-bar-active-indicator-height: 8px;
+  --mat-progress-bar-track-height: 8px;
+}

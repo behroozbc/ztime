@@ -1,0 +1,25 @@
+<mat-card class="date-card featured-card">
+  <p class="eyebrow">{{ 'zoroastrianDate' | transloco }}</p>
+  <p class="numeric-date" dir="ltr">
+    {{ today() | zoroastrianYear }}/{{ today() | zoroastrianMonth:'numberic' }}/{{ today() | zoroastrianDay:'numberic' }}
+  </p>
+  <p class="named-date zoroastrian-name" [title]="'avestanNameTooltip' | transloco">
+    {{ today() | zoroastrianYear }} –
+    {{ today() | zoroastrianMonth:'full':activeLang() }} –
+    {{ today() | zoroastrianDay:'full':activeLang() }}
+  </p>
+
+  @if (dayEvents().length) {
+    <div class="mt-6 flex flex-wrap justify-center gap-3">
+      @for (event of dayEvents(); track event.key) {
+        <div
+          class="grid gap-1 rounded-[14px] border border-[var(--mat-sys-outline-variant)] bg-[var(--mat-sys-surface-container-low)] px-4 py-2.5">
+          <span class="event-name">{{ event.name }}</span>
+          @if (event.description) {
+            <span class="event-description">{{ event.description }}</span>
+          }
+        </div>
+      }
+    </div>
+  }
+</mat-card>
