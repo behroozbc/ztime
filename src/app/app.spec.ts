@@ -13,6 +13,10 @@ describe('App', () => {
           langs: {
             fa: {
               title: 'تقویم زرتشتیان',
+              events: {
+                nabar: 'نبر',
+                nabarDescription: 'روز پرهیز از خوردن گوشت',
+              },
               zoroastrianNames: {
                 days: { '1': 'اورمزد' },
                 months: { '1': 'فروشی' },
@@ -20,6 +24,10 @@ describe('App', () => {
             },
             en: {
               title: 'Zoroastrian Calendar',
+              events: {
+                nabar: 'Nabor',
+                nabarDescription: 'A day of abstaining from meat',
+              },
               zoroastrianNames: {
                 days: { '1': 'Ohrmazd' },
                 months: { '1': 'Fravashi' },
@@ -82,5 +90,18 @@ describe('App', () => {
     app.setLang('en');
     expect(document.documentElement.getAttribute('dir')).toBe('ltr');
     expect(document.documentElement.getAttribute('lang')).toBe('en');
+  });
+
+  it('should update the nabor event when the language changes', async () => {
+    const fixture = TestBed.createComponent(App);
+    const app = fixture.componentInstance;
+    app.today = dayjs('2025-03-22');
+    app.setLang('en');
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    expect(app.dayEvents).toEqual([
+      { key: 'nabar', name: 'Nabor', description: 'A day of abstaining from meat' },
+    ]);
   });
 });
