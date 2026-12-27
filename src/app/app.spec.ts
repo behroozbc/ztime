@@ -1,10 +1,25 @@
 import { TestBed } from '@angular/core/testing';
 import { TranslocoTestingModule } from '@jsverse/transloco';
 import dayjs from 'dayjs';
+import { afterEach, vi } from 'vitest';
 import { App } from './app';
+
+const themeStorage = new Map<string, string>();
+const localStorageMock: Storage = {
+  get length() {
+    return themeStorage.size;
+  },
+  clear: () => themeStorage.clear(),
+  getItem: (key) => themeStorage.get(key) ?? null,
+  key: (index) => Array.from(themeStorage.keys())[index] ?? null,
+  removeItem: (key) => themeStorage.delete(key),
+  setItem: (key, value) => themeStorage.set(key, value),
+};
 
 describe('App', () => {
   beforeEach(async () => {
+    themeStorage.clear();
+    vi.stubGlobal('localStorage', localStorageMock);
     await TestBed.configureTestingModule({
       imports: [
         App,
@@ -51,6 +66,10 @@ describe('App', () => {
         }),
       ],
     }).compileComponents();
+  });
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
   });
 
   it('should create the app', () => {
@@ -127,7 +146,21 @@ describe('App', () => {
     themeButton?.click();
     fixture.detectChanges();
     expect(compiled.querySelector('.app-shell')?.classList.contains('dark-theme')).toBe(true);
+    expect(localStorage.getItem('ztime-theme')).toBe('dark');
     expect(themeButton?.textContent?.trim()).toBe('☼');
     expect(themeButton?.getAttribute('aria-label')).toBe('تم روشن');
+
+    themeButton?.click();
+    fixture.detectChanges();
+    expect(localStorage.getItem('ztime-theme')).toBe('light');
+  });
+
+  it('should restore the saved dark theme on startup', () => {
+    localStorage.setItem('ztime-theme', 'dark');
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+
+    expect(fixture.componentInstance.darkMode()).toBe(true);
+    expect(fixture.nativeElement.querySelector('.app-shell')?.classList.contains('dark-theme')).toBe(true);
   });
 });

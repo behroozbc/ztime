@@ -28,6 +28,7 @@ export class App {
   private zoroastrianDayEvent = inject(ZoroastrianDayEvent);
   private transloco = inject(TranslocoService);
   private destroyRef = inject(DestroyRef);
+  private readonly themeStorageKey = 'ztime-theme';
   today: Dayjs = dayjs();
   /** رویدادهای روز زرتشتیِ امروز به زبان فعال (مثل «نبر») */
   dayEvents: ZoroastrianDayEventInfo[] = [];
@@ -36,7 +37,7 @@ export class App {
    */
   yearProgressed = 0;
   activeLang = this.transloco.getActiveLang();
-  darkMode = signal(false);
+  darkMode = signal(localStorage.getItem(this.themeStorageKey) === 'dark');
 
   constructor () {
     this.yearProgressed = this.zoroastrianDate.getProgessedDays(this.today);
@@ -60,7 +61,9 @@ export class App {
   }
 
   toggleTheme() {
-    this.darkMode.update((isDark) => !isDark);
+    const nextDarkMode = !this.darkMode();
+    localStorage.setItem(this.themeStorageKey, nextDarkMode ? 'dark' : 'light');
+    this.darkMode.set(nextDarkMode);
   }
 
   private applyDirection(lang: string) {
