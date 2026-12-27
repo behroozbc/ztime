@@ -1,5 +1,10 @@
 {
   "title": "Zoroastrian Calendar",
+  "calendarLabel": "Calendar",
+  "calendarDates": "Calendar dates",
+  "languageLabel": "Select language",
+  "darkTheme": "Dark theme",
+  "lightTheme": "Light theme",
   "zoroastrianDate": "Zoroastrian Date",
   "avestanNameTooltip": "This is an Avestan name.",
   "solarDate": "Solar Hijri (Jalali) Date",

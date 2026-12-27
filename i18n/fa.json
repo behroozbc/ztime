@@ -1,5 +1,10 @@
 {
   "title": "تقویم زرتشتیان",
+  "calendarLabel": "تقویم",
+  "calendarDates": "تاریخ‌های تقویم",
+  "languageLabel": "انتخاب زبان",
+  "darkTheme": "زمینه تیره",
+  "lightTheme": "زمینه روشن",
   "zoroastrianDate": "تاریخ زرتشتی",
   "avestanNameTooltip": "این نام اوستایی می باشد.",
   "solarDate": "تاریخ خورشیدی",
