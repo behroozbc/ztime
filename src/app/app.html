@@ -1,6 +1,7 @@
 <div
   class="app-shell min-h-screen bg-[var(--mat-sys-background)] px-3.5 pt-5 pb-8 text-[var(--mat-sys-on-surface)] transition-colors duration-200 min-[641px]:px-5 min-[641px]:pt-8 min-[641px]:pb-14"
-  [class.dark-theme]="darkMode()">
+  [class.dark-theme]="darkMode()"
+  [attr.dir]="activeLang === 'fa' ? 'rtl' : 'ltr'">
   <main class="mx-auto w-full max-w-[880px]" aria-labelledby="page-title">
     <app-calendar-header
       [activeLang]="activeLang"
@@ -18,7 +19,12 @@
         [dayEvents]="dayEvents">
       </app-zoroastrian-date-card>
 
-      <div class="grid grid-cols-1 gap-[14px] min-[641px]:grid-cols-2 min-[641px]:gap-[18px]">
+      <app-zoroastrian-native-calendar
+        [today]="today"
+        [activeLang]="activeLang">
+      </app-zoroastrian-native-calendar>
+
+      <div class="grid hidden grid-cols-1 gap-[14px] min-[641px]:grid-cols-2 min-[641px]:gap-[18px]">
         <app-calendar-date-card
           [heading]="'solarDate' | transloco"
           symbol="☀"

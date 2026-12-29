@@ -10,6 +10,7 @@ import { CalendarHeader } from './components/calendar-header/calendar-header';
 import { ZoroastrianDateCard } from './components/zoroastrian-date-card/zoroastrian-date-card';
 import { CalendarDateCard } from './components/calendar-date-card/calendar-date-card';
 import { YearProgressCard } from './components/year-progress-card/year-progress-card';
+import { ZoroastrianNativeCalendar } from './components/zoroastrian-native-calendar/zoroastrian-native-calendar';
 @Component({
   selector: 'app-root',
   imports: [
@@ -18,6 +19,7 @@ import { YearProgressCard } from './components/year-progress-card/year-progress-
     ZoroastrianDateCard,
     CalendarDateCard,
     YearProgressCard,
+    ZoroastrianNativeCalendar,
     DatejsPipe,
   ],
   templateUrl: './app.html',
@@ -50,7 +52,7 @@ export class App {
       )
       .subscribe((lang) => {
         this.activeLang = lang;
-        this.dayEvents = this.zoroastrianDayEvent.getEvents(this.today, lang);
+        this.dayEvents = this.zoroastrianDayEvent.getEvents(this.today);
         this.applyDirection(lang);
         document.title = this.transloco.translate('title', {}, lang);
       });

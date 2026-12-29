@@ -1,0 +1,40 @@
+:host {
+  display: block;
+}
+
+.week-segment {
+  min-width: 0;
+}
+
+.week-segment-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.week-segment-heading h4 {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.week-segment-heading span {
+  color: var(--mat-sys-on-surface-variant);
+  font-size: 0.75rem;
+}
+
+.zoro-days-grid {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 5px;
+  direction: inherit;
+}
+
+@media (max-width: 640px) {
+  .zoro-days-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 4px;
+  }
+}

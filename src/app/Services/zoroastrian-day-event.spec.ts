@@ -35,16 +35,8 @@ describe('ZoroastrianDayEvent', () => {
     expect(service.getEvents(dayjs('2025-03-21'))).toEqual([]);
   });
 
-  it('should return the Persian nabor event with description for nabor days', () => {
+  it('should return the nabor event key for nabor days', () => {
     // day 2 of the Zoroastrian year is a nabor day
-    expect(service.getEvents(dayjs('2025-03-22'))).toEqual([
-      { key: 'nabar', name: 'نبر', description: 'روز پرهیز از خوردن گوشت' },
-    ]);
-  });
-
-  it('should return the English nabor event for the requested language', () => {
-    expect(service.getEvents(dayjs('2025-03-22'), 'en')).toEqual([
-      { key: 'nabar', name: 'Nabor', description: 'A day of abstaining from meat' },
-    ]);
+    expect(service.getEvents(dayjs('2025-03-22'))).toEqual([{ key: 'events.nabar' }]);
   });
 });

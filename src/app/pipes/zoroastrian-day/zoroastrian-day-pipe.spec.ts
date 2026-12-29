@@ -1,4 +1,5 @@
 import { TestBed } from '@angular/core/testing';
+import { TranslocoTestingModule } from '@jsverse/transloco';
 import dayjs, { Dayjs } from 'dayjs';
 
 import { ZoroastrianDayPipe } from './zoroastrian-day-pipe';
@@ -6,13 +7,37 @@ import { ZoroastrianDayPipe } from './zoroastrian-day-pipe';
 describe('ZoroastrianDayPipe', () => {
   let pipe: ZoroastrianDayPipe;
 
-  // مقادیر انتظاری با منطق فعلی ZoroastrianDate محاسبه شده‌اند
-  // (سال شمسی به‌عنوان سال زرتشتی + روز سال جلالی بدون در نظر گرفتن پنجه).
   function dayName(date: Dayjs): string {
     return pipe.transform(date) as string;
   }
 
-  beforeEach(() => {
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [
+        TranslocoTestingModule.forRoot({
+          preloadLangs: true,
+          langs: {
+            fa: {
+              zoroastrianNames: {
+                days: {
+                  '1': 'اورمزد',
+                  '2': 'وهمن',
+                  '16': 'مهر',
+                },
+                panje: {
+                  '5': 'وَهْوِشْتْواش',
+                },
+                unknown: 'نامشخص',
+              },
+            },
+          },
+          translocoConfig: {
+            availableLangs: ['fa'],
+            defaultLang: 'fa',
+          },
+        }),
+      ],
+    }).compileComponents();
     pipe = TestBed.runInInjectionContext(() => new ZoroastrianDayPipe());
   });
 
@@ -40,11 +65,11 @@ describe('ZoroastrianDayPipe', () => {
     expect(dayName(dayjs('2024-03-21'))).toBe('وهمن');
   });
 
-  it('روز 16ameshaspand: 2025-12-31 → مهر', () => {
+  it('روز 16: 2025-12-31 → مهر', () => {
     expect(dayName(dayjs('2025-12-31'))).toBe('مهر');
   });
 
-  it('آخرین روز پنجه: 2025-03-19 → وَهْوِشْتْواش (روز 365)', () => {
+  it('آخرین روز پنجه: 2025-03-19 (روز 365) → وَهْوِشْتْواش', () => {
     expect(dayName(dayjs('2025-03-19'))).toBe('وَهْوِشْتْواش');
   });
 

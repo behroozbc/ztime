@@ -1,0 +1,74 @@
+<section
+  class="zoro-calendar-panel rounded-[22px] border border-[var(--mat-sys-outline-variant)] bg-[var(--mat-sys-surface-container-lowest)] p-4 min-[641px]:p-6"
+  [attr.dir]="activeLang() === 'fa' ? 'rtl' : 'ltr'"
+  [attr.aria-label]="'calendar.title' | transloco">
+  <header class="mb-5 flex flex-wrap items-center justify-between gap-3">
+  <h2 class="m-0 text-lg font-semibold">{{ 'calendar.title' | transloco }}</h2>
+    <div class="flex gap-1 rounded-full bg-[var(--mat-sys-surface-container)] p-1" role="group">
+      <button
+        class="view-toggle rounded-full px-3 py-1.5 text-sm"
+        type="button"
+        [class.selected]="view() === 'month'"
+        [attr.aria-pressed]="view() === 'month'"
+        (click)="setView('month')">
+        {{ 'calendar.month' | transloco }}
+      </button>
+      <button
+        class="view-toggle rounded-full px-3 py-1.5 text-sm"
+        type="button"
+        [class.selected]="view() === 'week'"
+        [attr.aria-pressed]="view() === 'week'"
+        (click)="setView('week')">
+        {{ 'calendar.week' | transloco }}
+      </button>
+    </div>
+  </header>
+
+  @if (view() === 'month') {
+    <app-zoroastrian-month-calendar
+      [currentDate]="displayedDate()"
+      [today]="today()"
+      [selectedDate]="selectedDate()"
+      [activeLang]="activeLang()"
+      (periodChange)="setPeriod($event)"
+      (dateSelected)="selectDate($event)"
+      (todayRequested)="goToToday()">
+    </app-zoroastrian-month-calendar>
+  } @else {
+    <app-zoroastrian-week-calendar
+      [currentDate]="displayedDate()"
+      [today]="today()"
+      [selectedDate]="selectedDate()"
+      [activeLang]="activeLang()"
+      (periodChange)="setPeriod($event)"
+      (dateSelected)="selectDate($event)"
+      (todayRequested)="goToToday()">
+    </app-zoroastrian-week-calendar>
+  }
+
+  <footer class="mt-4 border-t border-[var(--mat-sys-outline-variant)] pt-3 text-sm">
+    <div class="flex flex-wrap gap-x-4 gap-y-1">
+      <span class="text-[var(--mat-sys-on-surface-variant)]">{{ 'calendar.selectedDate' | transloco }}:</span>
+      <span>
+        <span class="text-[var(--mat-sys-on-surface-variant)]">{{ 'calendar.gregorianDate' | transloco }}:</span>
+        <span class="font-medium">{{ selectedDate() | datejs:'YYYY/MM/DD':'gregory':activeLang() }}</span>
+      </span>
+      <span>
+        <span class="text-[var(--mat-sys-on-surface-variant)]">{{ 'calendar.persianDate' | transloco }}:</span>
+        <span class="font-medium">{{ selectedDate() | datejs:'YYYY/MM/DD':'jalali':activeLang() }}</span>
+      </span>
+      <span>
+        <span class="text-[var(--mat-sys-on-surface-variant)]">{{ 'calendar.zoroastrianDate' | transloco }}:</span>
+        <span class="font-medium">{{ monthKey(selectedDate()) | transloco }} · {{ dayKey(selectedDate()) | transloco }}</span>
+      </span>
+      @if (selectedDateEvents().length) {
+        <span>
+          <span class="text-[var(--mat-sys-on-surface-variant)]">{{ 'calendar.eventsLabel' | transloco }}:</span>
+          @for (event of selectedDateEvents(); track event.key) {
+            <span class="font-medium"> {{ event.key | transloco }}@if (event.key + 'Description' | transloco) { — {{ event.key + 'Description' | transloco }} }</span>
+          }
+        </span>
+      }
+    </div>
+  </footer>
+</section>

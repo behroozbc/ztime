@@ -1,0 +1,29 @@
+<button
+  class="zoro-day group flex w-full min-w-0 min-h-[98px] min-[641px]:min-h-[104px] flex-col items-start gap-1 rounded-xl border border-[var(--mat-sys-outline-variant)] bg-[var(--mat-sys-surface-container-lowest)] p-2 text-start text-[var(--mat-sys-on-surface)] cursor-pointer max-[640px]:rounded-[9px] max-[640px]:px-[5px] max-[640px]:py-[7px] [&.rest-day]:border-[var(--mat-sys-primary)] [&.rest-day]:bg-[var(--mat-sys-surface-container)] [&.today]:outline [&.today]:outline-2 [&.today]:outline-[var(--mat-sys-primary)] [&.today]:-outline-offset-2 [&.selected]:bg-[var(--mat-sys-primary)] [&.selected]:text-[var(--mat-sys-on-primary)]"
+  [class.rest-day]="isRestDay()"
+  [class.today]="isToday()"
+  [class.selected]="isSelected()"
+  [class.month-start]="isMonthStart()"
+  [class.week-start]="isWeekStart()"
+  [attr.aria-current]="isToday() ? 'date' : null"
+  [attr.aria-pressed]="isSelected()"
+  [attr.aria-label]="dayAriaLabel()"
+  (click)="selectDate()">
+  <span class="zoro-day-number text-base font-semibold leading-none">{{ dayNumber() }}</span>
+  <span class="zoro-day-name w-full overflow-hidden text-[0.7rem] font-semibold text-ellipsis whitespace-nowrap">{{ dayName() | transloco }}</span>
+  @if (isRestDay()) {
+    <span class="rest-day-label text-[var(--mat-sys-primary)] text-[0.65rem] font-semibold group-[.selected]:text-inherit">{{ 'calendar.restDay' | transloco }}</span>
+  }
+  @if (isMonthStart()) {
+    <span class="start-day-label text-[var(--mat-sys-on-surface-variant)] text-[0.6rem] leading-[1.1]">{{ 'calendar.monthWeekStart' | transloco }}</span>
+  } @else if (isWeekStart()) {
+    <span class="start-day-label text-[var(--mat-sys-on-surface-variant)] text-[0.6rem] leading-[1.1]">{{ 'calendar.weekStart' | transloco }}</span>
+  }
+  @for (event of dayEvents(); track event.key) {
+    <span class="day-event-label max-w-full overflow-hidden rounded-full bg-[var(--mat-sys-tertiary-container)] px-[6px] py-px text-[var(--mat-sys-on-tertiary-container)] text-[0.625rem] font-semibold leading-[1.4] text-ellipsis whitespace-nowrap" [attr.title]="(event.key + 'Description' | transloco) || (event.key | transloco)">{{ event.key | transloco }}</span>
+  }
+  <span class="civil-date w-full text-[var(--mat-sys-on-surface-variant)] text-[0.625rem] leading-[1.25] whitespace-nowrap group-[.selected]:text-inherit group-[.selected]:opacity-80">{{ date() | datejs:'YYYY/MM/DD' }}</span>
+  <span class="civil-date gregorian-date w-full text-[var(--mat-sys-on-surface-variant)] text-[0.625rem] leading-[1.25] whitespace-nowrap text-start group-[.selected]:text-inherit group-[.selected]:opacity-80" dir="ltr">
+    {{ date() | datejs:'YYYY/MM/DD':'gregory':'en' }}
+  </span>
+</button>

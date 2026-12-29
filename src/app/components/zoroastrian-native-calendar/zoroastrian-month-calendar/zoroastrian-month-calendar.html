@@ -1,0 +1,29 @@
+<app-zoroastrian-calendar-navigation
+  [heading]="periodHeading()"
+  [activeLang]="activeLang()"
+  (previous)="moveMonth(-1)"
+  (next)="moveMonth(1)"
+  (today)="todayRequested.emit()">
+</app-zoroastrian-calendar-navigation>
+
+<div class="calendar-weeks">
+  @for (segment of monthSegments(); track segment.id) {
+    <section class="week-segment">
+      <header class="week-segment-heading">
+        <h4>{{ ('calendar.weekSegments.' + segment.id) | transloco }}</h4>
+        <span>{{ 'calendar.dayRange' | transloco }} {{ segment.startDay }}–{{ segment.endDay }}</span>
+      </header>
+      <div class="zoro-days-grid" [attr.dir]="activeLang() === 'fa' ? 'rtl' : 'ltr'">
+        @for (date of segment.dates; track date.valueOf()) {
+          <app-zoroastrian-calendar-day
+            [date]="date"
+            [today]="today()"
+            [selectedDate]="selectedDate()"
+            [activeLang]="activeLang()"
+            (dateSelected)="dateSelected.emit($event)">
+          </app-zoroastrian-calendar-day>
+        }
+      </div>
+    </section>
+  }
+</div>

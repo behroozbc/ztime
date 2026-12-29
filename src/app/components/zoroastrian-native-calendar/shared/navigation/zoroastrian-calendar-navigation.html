@@ -1,0 +1,22 @@
+<div
+  class="period-navigation mb-4"
+  [attr.dir]="activeLang() === 'fa' ? 'rtl' : 'ltr'">
+  <button
+    class="calendar-nav previous-period"
+    type="button"
+    [attr.aria-label]="'calendar.previous' | transloco"
+    (click)="previous.emit()">
+    {{ activeLang() === 'fa' ? '›' : '‹' }}
+  </button>
+  <h3 class="period-heading m-0 text-center text-base font-medium">{{ heading() }}</h3>
+  <button
+    class="calendar-nav next-period"
+    type="button"
+    [attr.aria-label]="'calendar.next' | transloco"
+    (click)="next.emit()">
+    {{ activeLang() === 'fa' ? '‹' : '›' }}
+  </button>
+  <button class="today-button" type="button" (click)="today.emit()">
+    {{ 'calendar.today' | transloco }}
+  </button>
+</div>

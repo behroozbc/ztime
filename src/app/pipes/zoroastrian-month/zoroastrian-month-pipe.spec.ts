@@ -1,4 +1,5 @@
 import { TestBed } from '@angular/core/testing';
+import { TranslocoTestingModule } from '@jsverse/transloco';
 import dayjs, { Dayjs } from 'dayjs';
 
 import { ZoroastrianMonthPipe } from './zoroastrian-month-pipe';
@@ -6,7 +7,32 @@ import { ZoroastrianMonthPipe } from './zoroastrian-month-pipe';
 describe('ZoroastrianMonthPipe', () => {
   let pipe: ZoroastrianMonthPipe;
 
-  beforeEach(() => {
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [
+        TranslocoTestingModule.forRoot({
+          preloadLangs: true,
+          langs: {
+            fa: {
+              calendar: {
+                panje: 'پنجه',
+              },
+              zoroastrianNames: {
+                months: {
+                  '1': 'فروشی',
+                  '12': 'سنپتا آرمیتی',
+                },
+                unknown: 'نامشخص',
+              },
+            },
+          },
+          translocoConfig: {
+            availableLangs: ['fa'],
+            defaultLang: 'fa',
+          },
+        }),
+      ],
+    }).compileComponents();
     pipe = TestBed.runInInjectionContext(() => new ZoroastrianMonthPipe());
   });
 
@@ -23,9 +49,9 @@ describe('ZoroastrianMonthPipe', () => {
     expect(pipe.transform(dayjs('2026-03-01'))).toBe('سنپتا آرمیتی');
   });
 
-  it('برای روزهای پنجه (بعد از روز 360) "نامشخص" برمی‌گرداند', () => {
-    // 2026-03-21 = روز 1 سال بعد → ماه 1؛ 2026-03-20 → روز 365 → ماه 13 → نامشخص
-    expect(pipe.transform(dayjs('2026-03-20'))).toBe('نامشخص');
+  it('برای روزهای پنجه (ماه ۱۳) "پنجه" برمی‌گرداند', () => {
+    // 2026-03-20 → روز 365 → ماه 13 → کلید calendar.panje
+    expect(pipe.transform(dayjs('2026-03-20'))).toBe('پنجه');
   });
 
   it('حالت عددی شماره ماه را برمی‌گرداند', () => {
