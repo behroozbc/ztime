@@ -27,11 +27,11 @@ describe('App', () => {
           preloadLangs: true,
           langs: {
             fa: {
-              title: 'تقویم زرتشتیان',
-              calendarLabel: 'تقویم',
-              calendarDates: 'تاریخ‌های تقویم',
+              title: 'سالنمای زرتشتیان',
+              calendarLabel: 'سالنما',
+              calendarDates: 'تاریخ‌های سالنما',
               calendar: {
-                title: 'تقویم زرتشتی',
+                title: 'سالنمای زرتشتی',
                 month: 'ماهانه',
                 week: 'هفتگی',
                 segment: 'بخشی',
@@ -153,7 +153,7 @@ describe('App', () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('تقویم زرتشتیان');
+    expect(compiled.querySelector('h1')?.textContent).toContain('سالنمای زرتشتیان');
   });
 
   it('should render Zoroastrian names in the active language', async () => {

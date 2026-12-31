@@ -1,9 +1,9 @@
 {
-  "title": "تقویم زرتشتیان",
-  "calendarLabel": "تقویم",
-  "calendarDates": "تاریخ‌های تقویم",
+  "title": "سالنمای زرتشتیان",
+  "calendarLabel": "سالنما",
+  "calendarDates": "تاریخ‌های سالنما",
   "calendar": {
-    "title": "تقویم زرتشتی",
+    "title": "سالنمای زرتشتی",
     "month": "ماهانه",
     "week": "هفتگی",
     "segment": "بخشی",
