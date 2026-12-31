@@ -16,10 +16,10 @@
       <button
         class="view-toggle rounded-full px-3 py-1.5 text-sm"
         type="button"
-        [class.selected]="view() === 'week'"
-        [attr.aria-pressed]="view() === 'week'"
-        (click)="setView('week')">
-        {{ 'calendar.week' | transloco }}
+        [class.selected]="view() === 'segment'"
+        [attr.aria-pressed]="view() === 'segment'"
+        (click)="setView('segment')">
+        {{ 'calendar.segment' | transloco }}
       </button>
     </div>
   </header>
@@ -35,7 +35,7 @@
       (todayRequested)="goToToday()">
     </app-zoroastrian-month-calendar>
   } @else {
-    <app-zoroastrian-week-calendar
+    <app-zoroastrian-segment-calendar
       [currentDate]="displayedDate()"
       [today]="today()"
       [selectedDate]="selectedDate()"
@@ -43,7 +43,7 @@
       (periodChange)="setPeriod($event)"
       (dateSelected)="selectDate($event)"
       (todayRequested)="goToToday()">
-    </app-zoroastrian-week-calendar>
+    </app-zoroastrian-segment-calendar>
   }
 
   <footer class="mt-4 border-t border-[var(--mat-sys-outline-variant)] pt-3 text-sm">

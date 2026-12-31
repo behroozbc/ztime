@@ -42,7 +42,7 @@ export class ZoroastrianCalendarDay {
       && [1, 8, 15, 23].includes(this.dayNumber());
   }
 
-  isWeekStart(): boolean {
+  isSegmentStart(): boolean {
     return this.isRestDay();
   }
 

@@ -5,13 +5,13 @@ import { ZoroastrianDayEvent } from '../../Services/zoroastrian-day-event';
 import { ZoroastrianDate } from '../../Services/zoroastrian-date';
 import { DatejsPipe } from '../../pipes/persian-date/datejs-pipe';
 import { ZoroastrianMonthCalendar } from './zoroastrian-month-calendar/zoroastrian-month-calendar';
-import { ZoroastrianWeekCalendar } from './zoroastrian-week-calendar/zoroastrian-week-calendar';
+import { ZoroastrianSegmentCalendar } from './zoroastrian-segment-calendar/zoroastrian-segment-calendar';
 
-type CalendarView = 'month' | 'week';
+type CalendarView = 'month' | 'segment';
 
 @Component({
   selector: 'app-zoroastrian-native-calendar',
-  imports: [DatejsPipe, TranslocoPipe, ZoroastrianMonthCalendar, ZoroastrianWeekCalendar],
+  imports: [DatejsPipe, TranslocoPipe, ZoroastrianMonthCalendar, ZoroastrianSegmentCalendar],
   templateUrl: './zoroastrian-native-calendar.html',
   styleUrl: './zoroastrian-native-calendar.css',
 })

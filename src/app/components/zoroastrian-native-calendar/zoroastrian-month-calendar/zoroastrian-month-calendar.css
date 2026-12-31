@@ -2,16 +2,16 @@
   display: block;
 }
 
-.calendar-weeks {
+.calendar-segments {
   display: grid;
   gap: 16px;
 }
 
-.week-segment {
+.month-segment {
   min-width: 0;
 }
 
-.week-segment-heading {
+.month-segment-heading {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
@@ -19,13 +19,13 @@
   margin-bottom: 8px;
 }
 
-.week-segment-heading h4 {
+.month-segment-heading h4 {
   margin: 0;
   font-size: 0.9rem;
   font-weight: 600;
 }
 
-.week-segment-heading span {
+.month-segment-heading span {
   color: var(--mat-sys-on-surface-variant);
   font-size: 0.75rem;
 }

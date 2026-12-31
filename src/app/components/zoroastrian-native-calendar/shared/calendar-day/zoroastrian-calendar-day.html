@@ -4,7 +4,7 @@
   [class.today]="isToday()"
   [class.selected]="isSelected()"
   [class.month-start]="isMonthStart()"
-  [class.week-start]="isWeekStart()"
+  [class.segment-start]="isSegmentStart()"
   [attr.aria-current]="isToday() ? 'date' : null"
   [attr.aria-pressed]="isSelected()"
   [attr.aria-label]="dayAriaLabel()"
@@ -15,9 +15,9 @@
     <span class="rest-day-label text-[var(--mat-sys-primary)] text-[0.65rem] font-semibold group-[.selected]:text-inherit">{{ 'calendar.restDay' | transloco }}</span>
   }
   @if (isMonthStart()) {
-    <span class="start-day-label text-[var(--mat-sys-on-surface-variant)] text-[0.6rem] leading-[1.1]">{{ 'calendar.monthWeekStart' | transloco }}</span>
-  } @else if (isWeekStart()) {
-    <span class="start-day-label text-[var(--mat-sys-on-surface-variant)] text-[0.6rem] leading-[1.1]">{{ 'calendar.weekStart' | transloco }}</span>
+    <span class="start-day-label text-[var(--mat-sys-on-surface-variant)] text-[0.6rem] leading-[1.1]">{{ 'calendar.monthSegmentStart' | transloco }}</span>
+  } @else if (isSegmentStart()) {
+    <span class="start-day-label text-[var(--mat-sys-on-surface-variant)] text-[0.6rem] leading-[1.1]">{{ 'calendar.segmentStart' | transloco }}</span>
   }
   @for (event of dayEvents(); track event.key) {
     <span class="day-event-label max-w-full overflow-hidden rounded-full bg-[var(--mat-sys-tertiary-container)] px-[6px] py-px text-[var(--mat-sys-on-tertiary-container)] text-[0.625rem] font-semibold leading-[1.4] text-ellipsis whitespace-nowrap" [attr.title]="(event.key + 'Description' | transloco) || (event.key | transloco)">{{ event.key | transloco }}</span>

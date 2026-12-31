@@ -6,11 +6,11 @@
   (today)="todayRequested.emit()">
 </app-zoroastrian-calendar-navigation>
 
-<div class="calendar-weeks">
+<div class="calendar-segments">
   @for (segment of monthSegments(); track segment.id) {
-    <section class="week-segment">
-      <header class="week-segment-heading">
-        <h4>{{ ('calendar.weekSegments.' + segment.id) | transloco }}</h4>
+    <section class="month-segment">
+      <header class="month-segment-heading">
+        <h4>{{ ('calendar.segments.' + segment.id) | transloco }}</h4>
         <span>{{ 'calendar.dayRange' | transloco }} {{ segment.startDay }}–{{ segment.endDay }}</span>
       </header>
       <div class="zoro-days-grid" [attr.dir]="activeLang() === 'fa' ? 'rtl' : 'ltr'">

@@ -4,7 +4,7 @@ import { Dayjs } from 'dayjs';
 import { ZoroastrianDate } from '../../../Services/zoroastrian-date';
 import { ZoroastrianCalendarDay } from '../shared/calendar-day/zoroastrian-calendar-day';
 import { ZoroastrianCalendarNavigation } from '../shared/navigation/zoroastrian-calendar-navigation';
-import { ZoroastrianWeekSegment, ZOROASTRIAN_WEEK_RANGES } from '../shared/zoroastrian-calendar-periods';
+import { ZoroastrianMonthSegment, ZOROASTRIAN_MONTH_RANGES } from '../shared/zoroastrian-calendar-periods';
 
 @Component({
   selector: 'app-zoroastrian-month-calendar',
@@ -30,7 +30,7 @@ export class ZoroastrianMonthCalendar {
   private readonly dateService = inject(ZoroastrianDate);
   private readonly transloco = inject(TranslocoService);
 
-  readonly monthSegments = computed<ZoroastrianWeekSegment[]>(() => {
+  readonly monthSegments = computed<ZoroastrianMonthSegment[]>(() => {
     const date = this.currentDate();
     const yearStart = date.calendar('jalali').startOf('year');
     const month = this.dateService.getMonth(date);
@@ -47,7 +47,7 @@ export class ZoroastrianMonthCalendar {
     }
 
     const monthStart = yearStart.add((month - 1) * 30, 'day');
-    return ZOROASTRIAN_WEEK_RANGES.map((range) => ({
+    return ZOROASTRIAN_MONTH_RANGES.map((range) => ({
       ...range,
       dates: Array.from(
         { length: range.endDay - range.startDay + 1 },

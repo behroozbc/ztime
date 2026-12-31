@@ -1,18 +1,18 @@
 <app-zoroastrian-calendar-navigation
   [heading]="periodHeading()"
   [activeLang]="activeLang()"
-  (previous)="moveWeek(-1)"
-  (next)="moveWeek(1)"
+  (previous)="moveSegment(-1)"
+  (next)="moveSegment(1)"
   (today)="todayRequested.emit()">
 </app-zoroastrian-calendar-navigation>
 
-<section class="week-segment current-week">
-  <header class="week-segment-heading">
-    <h4>{{ ('calendar.weekSegments.' + currentWeek().id) | transloco }}</h4>
-    <span>{{ 'calendar.dayRange' | transloco }} {{ currentWeek().startDay }}–{{ currentWeek().endDay }}</span>
+<section class="month-segment current-segment">
+  <header class="month-segment-heading">
+    <h4>{{ ('calendar.segments.' + currentSegment().id) | transloco }}</h4>
+    <span>{{ 'calendar.dayRange' | transloco }} {{ currentSegment().startDay }}–{{ currentSegment().endDay }}</span>
   </header>
   <div class="zoro-days-grid" [attr.dir]="activeLang() === 'fa' ? 'rtl' : 'ltr'">
-    @for (date of currentWeek().dates; track date.valueOf()) {
+    @for (date of currentSegment().dates; track date.valueOf()) {
       <app-zoroastrian-calendar-day
         [date]="date"
         [today]="today()"

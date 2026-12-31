@@ -34,6 +34,7 @@ describe('App', () => {
                 title: 'تقویم زرتشتی',
                 month: 'ماهانه',
                 week: 'هفتگی',
+                segment: 'بخشی',
                 previous: 'ماه قبل',
                 next: 'ماه بعد',
                 today: 'امروز',
@@ -44,14 +45,14 @@ describe('App', () => {
                 eventsLabel: 'مناسبت',
                 panje: 'پنجه',
                 restDay: 'تعطیل',
-                weekStart: 'آغاز هفته',
-                monthWeekStart: 'آغاز ماه و هفته',
+                segmentStart: 'آغاز بخش',
+                monthSegmentStart: 'آغاز ماه و بخش',
                 dayRange: 'روز',
-                weekSegments: {
-                  '1': 'هفتهٔ اول',
-                  '2': 'هفتهٔ دوم',
-                  '3': 'هفتهٔ سوم',
-                  '4': 'هفتهٔ چهارم',
+                segments: {
+                  '1': 'بخش اول',
+                  '2': 'بخش دوم',
+                  '3': 'بخش سوم',
+                  '4': 'بخش چهارم',
                   panje: 'روزهای پنجه',
                 },
                 weekdays: {
@@ -84,6 +85,7 @@ describe('App', () => {
                 title: 'Zoroastrian calendar',
                 month: 'Month',
                 week: 'Week',
+                segment: 'Segment',
                 previous: 'Previous period',
                 next: 'Next period',
                 today: 'Today',
@@ -94,14 +96,14 @@ describe('App', () => {
                 eventsLabel: 'Occasion',
                 panje: 'Panje',
                 restDay: 'Rest day',
-                weekStart: 'Week starts',
-                monthWeekStart: 'Month and week start',
+                segmentStart: 'Segment starts',
+                monthSegmentStart: 'Month and segment start',
                 dayRange: 'Days',
-                weekSegments: {
-                  '1': 'Week 1',
-                  '2': 'Week 2',
-                  '3': 'Week 3',
-                  '4': 'Week 4',
+                segments: {
+                  '1': 'Segment 1',
+                  '2': 'Segment 2',
+                  '3': 'Segment 3',
+                  '4': 'Segment 4',
                   panje: 'Panje days',
                 },
                 weekdays: {
@@ -190,7 +192,7 @@ describe('App', () => {
     expect(document.documentElement.getAttribute('lang')).toBe('en');
   });
 
-  it('should render native month and week segments with civil dates and language direction', async () => {
+  it('should render native month and month segments with civil dates and language direction', async () => {
     const fixture = TestBed.createComponent(App);
     fixture.componentInstance.today = dayjs('2025-03-21');
     fixture.detectChanges();
@@ -201,10 +203,10 @@ describe('App', () => {
     expect(compiled.querySelector('app-zoroastrian-civil-calendar')).toBeNull();
     expect(compiled.querySelector('app-zoroastrian-native-calendar')).not.toBeNull();
     expect(compiled.querySelector('app-zoroastrian-month-calendar')).not.toBeNull();
-    expect(compiled.querySelector('app-zoroastrian-week-calendar')).toBeNull();
+    expect(compiled.querySelector('app-zoroastrian-segment-calendar')).toBeNull();
     expect(compiled.querySelectorAll('.zoro-day')).toHaveLength(30);
     expect(
-      Array.from(compiled.querySelectorAll('.week-segment'))
+      Array.from(compiled.querySelectorAll('.month-segment'))
         .map((segment) => segment.querySelectorAll('.zoro-day').length),
     ).toEqual([7, 7, 8, 8]);
     expect(panel?.getAttribute('dir')).toBe('rtl');
@@ -215,7 +217,7 @@ describe('App', () => {
         .map((element) => element.textContent?.trim()),
     ).toEqual(['1', '8', '15', '23']);
     expect(compiled.querySelector('.zoro-day .zoro-day-name')?.textContent).toContain('اورمزد');
-    expect(compiled.querySelector('.zoro-day .start-day-label')?.textContent).toContain('آغاز ماه و هفته');
+    expect(compiled.querySelector('.zoro-day .start-day-label')?.textContent).toContain('آغاز ماه و بخش');
     expect(compiled.querySelector('.zoro-day .civil-date')?.textContent?.trim()).toBe('1404/01/01');
     expect(compiled.querySelector('.zoro-day .gregorian-date')?.textContent?.trim()).toBe('2025/03/21');
     const naborDay = Array.from(compiled.querySelectorAll<HTMLElement>('.zoro-day'))
@@ -239,7 +241,7 @@ describe('App', () => {
     viewButtons[1].click();
     fixture.detectChanges();
     expect(compiled.querySelector('app-zoroastrian-month-calendar')).toBeNull();
-    expect(compiled.querySelector('app-zoroastrian-week-calendar')).not.toBeNull();
+    expect(compiled.querySelector('app-zoroastrian-segment-calendar')).not.toBeNull();
     expect(compiled.querySelectorAll('.zoro-day')).toHaveLength(7);
     const navButtons = panel?.querySelectorAll<HTMLButtonElement>('.calendar-nav');
     navButtons?.[1].click();

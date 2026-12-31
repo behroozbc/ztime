@@ -4,16 +4,16 @@ import { Dayjs } from 'dayjs';
 import { ZoroastrianDate } from '../../../Services/zoroastrian-date';
 import { ZoroastrianCalendarDay } from '../shared/calendar-day/zoroastrian-calendar-day';
 import { ZoroastrianCalendarNavigation } from '../shared/navigation/zoroastrian-calendar-navigation';
-import { ZoroastrianWeekSegment, ZOROASTRIAN_WEEK_RANGES } from '../shared/zoroastrian-calendar-periods';
+import { ZoroastrianMonthSegment, ZOROASTRIAN_MONTH_RANGES } from '../shared/zoroastrian-calendar-periods';
 
 @Component({
-  selector: 'app-zoroastrian-week-calendar',
+  selector: 'app-zoroastrian-segment-calendar',
   imports: [ZoroastrianCalendarDay, ZoroastrianCalendarNavigation, TranslocoPipe],
-  templateUrl: './zoroastrian-week-calendar.html',
-  styleUrl: './zoroastrian-week-calendar.css',
+  templateUrl: './zoroastrian-segment-calendar.html',
+  styleUrl: './zoroastrian-segment-calendar.css',
 })
-export class ZoroastrianWeekCalendar {
-  /** تاریخی که هفتهٔ شامل آن در نما نمایش داده می‌شود. */
+export class ZoroastrianSegmentCalendar {
+  /** تاریخی که بخشِ شامل آن در نما نمایش داده می‌شود. */
   readonly currentDate = input.required<Dayjs>();
   /** تاریخ امروز برای مشخص‌کردن روز جاری در تقویم. */
   readonly today = input.required<Dayjs>();
@@ -21,7 +21,7 @@ export class ZoroastrianWeekCalendar {
   readonly selectedDate = input.required<Dayjs>();
   /** زبان فعال رابط کاربری (مثلاً fa یا en). */
   readonly activeLang = input.required<string>();
-  /** پس از جابه‌جایی هفته، تاریخ شروع هفتهٔ مقصد را به والد می‌فرستد. */
+  /** پس از جابه‌جایی بخش، تاریخ شروع بخشِ مقصد را به والد می‌فرستد. */
   readonly periodChange = output<Dayjs>();
   /** تاریخ روزی را که کاربر انتخاب کرده به والد می‌فرستد. */
   readonly dateSelected = output<Dayjs>();
@@ -30,7 +30,7 @@ export class ZoroastrianWeekCalendar {
   private readonly dateService = inject(ZoroastrianDate);
   private readonly transloco = inject(TranslocoService);
 
-  readonly currentWeek = computed(() => {
+  readonly currentSegment = computed(() => {
     const date = this.currentDate();
     const segments = this.segmentsFor(date);
     return segments.find((segment) =>
@@ -39,24 +39,24 @@ export class ZoroastrianWeekCalendar {
   });
 
   periodHeading(): string {
-    return `${this.monthName(this.currentDate())} · ${this.weekSegmentName(this.currentWeek().id)}`;
+    return `${this.monthName(this.currentDate())} · ${this.segmentName(this.currentSegment().id)}`;
   }
 
-  weekSegmentName(id: string): string {
-    return this.translate(`calendar.weekSegments.${id}`);
+  segmentName(id: string): string {
+    return this.translate(`calendar.segments.${id}`);
   }
 
   translate(key: string): string {
     return this.transloco.translate(key, {}, this.activeLang());
   }
 
-  moveWeek(direction: -1 | 1) {
+  moveSegment(direction: -1 | 1) {
     const date = this.currentDate();
     const yearStart = date.calendar('jalali').startOf('year');
     const month = this.dateService.getMonth(date);
-    const currentSegment = this.currentWeek().id;
+    const currentSegmentId = this.currentSegment().id;
 
-    if (currentSegment === 'panje') {
+    if (currentSegmentId === 'panje') {
       this.periodChange.emit(
         direction < 0
           ? yearStart.add(353, 'day')
@@ -65,11 +65,11 @@ export class ZoroastrianWeekCalendar {
       return;
     }
 
-    const segmentIndex = Number(currentSegment) - 1;
+    const segmentIndex = Number(currentSegmentId) - 1;
     const targetIndex = segmentIndex + direction;
-    if (targetIndex >= 0 && targetIndex < ZOROASTRIAN_WEEK_RANGES.length) {
+    if (targetIndex >= 0 && targetIndex < ZOROASTRIAN_MONTH_RANGES.length) {
       this.periodChange.emit(
-        this.segmentStart(yearStart, month, ZOROASTRIAN_WEEK_RANGES[targetIndex]),
+        this.segmentStart(yearStart, month, ZOROASTRIAN_MONTH_RANGES[targetIndex]),
       );
       return;
     }
@@ -78,7 +78,7 @@ export class ZoroastrianWeekCalendar {
       this.periodChange.emit(
         month === 12
           ? yearStart.add(360, 'day')
-          : this.segmentStart(yearStart, month + 1, ZOROASTRIAN_WEEK_RANGES[0]),
+          : this.segmentStart(yearStart, month + 1, ZOROASTRIAN_MONTH_RANGES[0]),
       );
       return;
     }
@@ -89,11 +89,11 @@ export class ZoroastrianWeekCalendar {
     }
 
     this.periodChange.emit(
-      this.segmentStart(yearStart, month - 1, ZOROASTRIAN_WEEK_RANGES[3]),
+      this.segmentStart(yearStart, month - 1, ZOROASTRIAN_MONTH_RANGES[3]),
     );
   }
 
-  private segmentsFor(date: Dayjs): ZoroastrianWeekSegment[] {
+  private segmentsFor(date: Dayjs): ZoroastrianMonthSegment[] {
     const yearStart = date.calendar('jalali').startOf('year');
     const month = this.dateService.getMonth(date);
 
@@ -108,7 +108,7 @@ export class ZoroastrianWeekCalendar {
     }
 
     const monthStart = yearStart.add((month - 1) * 30, 'day');
-    return ZOROASTRIAN_WEEK_RANGES.map((range) => ({
+    return ZOROASTRIAN_MONTH_RANGES.map((range) => ({
       ...range,
       dates: Array.from(
         { length: range.endDay - range.startDay + 1 },
