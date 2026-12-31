@@ -1,11 +1,12 @@
 {
-  "title": "تقویم زرتشتیان",
-  "calendarLabel": "تقویم",
-  "calendarDates": "تاریخ‌های تقویم",
+  "title": "سالنمای زرتشتیان",
+  "calendarLabel": "سالنما",
+  "calendarDates": "تاریخ‌های سالنما",
   "calendar": {
-    "title": "تقویم زرتشتی",
+    "title": "سالنمای زرتشتی",
     "month": "ماهانه",
     "week": "هفتگی",
+    "segment": "بخشی",
     "previous": "دورهٔ قبل",
     "next": "دورهٔ بعد",
     "today": "امروز",
@@ -16,14 +17,14 @@
     "eventsLabel": "مناسبت",
     "panje": "پنجه",
     "restDay": "بسته",
-    "weekStart": "آغاز هفته",
-    "monthWeekStart": "آغاز ماه و هفته",
+    "segmentStart": "آغاز بخش",
+    "monthSegmentStart": "آغاز ماه و بخش",
     "dayRange": "روز",
-    "weekSegments": {
-      "1": "هفتهٔ اول",
-      "2": "هفتهٔ دوم",
-      "3": "هفتهٔ سوم",
-      "4": "هفتهٔ چهارم",
+    "segments": {
+      "1": "بخش اول",
+      "2": "بخش دوم",
+      "3": "بخش سوم",
+      "4": "بخش چهارم",
       "panje": "روزهای پنجه"
     },
     "weekdays": {

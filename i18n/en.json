@@ -6,6 +6,7 @@
     "title": "Zoroastrian calendar",
     "month": "Month",
     "week": "Week",
+    "segment": "Segment",
     "previous": "Previous period",
     "next": "Next period",
     "today": "Today",
@@ -16,14 +17,14 @@
     "eventsLabel": "Occasion",
     "panje": "Panje",
     "restDay": "Rest day",
-    "weekStart": "Week starts",
-    "monthWeekStart": "Month and week start",
+    "segmentStart": "Segment starts",
+    "monthSegmentStart": "Month and segment start",
     "dayRange": "Days",
-    "weekSegments": {
-      "1": "Week 1",
-      "2": "Week 2",
-      "3": "Week 3",
-      "4": "Week 4",
+    "segments": {
+      "1": "Segment 1",
+      "2": "Segment 2",
+      "3": "Segment 3",
+      "4": "Segment 4",
       "panje": "Panje days"
     },
     "weekdays": {
