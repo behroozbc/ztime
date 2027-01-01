@@ -137,7 +137,11 @@ describe('ZoroastrianDayEvent', () => {
 
   it('should return midyaram gahambar for days 15-20 of month 10', () => {
     const key = 'events.gahambarMidyaramDescription';
-    expect(service.getEvents(month10Day15)).toEqual(gahambar(key));
+    // روز ۱۵ ماه ۱۰ هم میدیارم‌گاه است و هم دیگان (طبق تعریف‌ها)
+    expect(service.getEvents(month10Day15)).toEqual([
+      ...gahambar(key),
+      { key: 'events.deygan', descriptionKey: 'events.deyganDescription' },
+    ]);
     expect(service.getEvents(month10Day20)).toEqual(gahambar(key));
     // روز ۲۱ ماه ۱۰ بیرون از بازهٔ ۱۵..۲۰ است و فقط نبر دارد
     expect(service.getEvents(month10Day21)).toEqual([nabor]);
