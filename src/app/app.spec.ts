@@ -293,7 +293,9 @@ describe('App', () => {
     await fixture.whenStable();
     fixture.detectChanges();
 
-    expect(app.dayEvents).toEqual([{ key: 'events.nabar' }]);
+    expect(app.dayEvents).toEqual([
+      { key: 'events.nabar', descriptionKey: 'events.nabarDescription' },
+    ]);
   });
 
   it('should switch between light and dark themes', () => {

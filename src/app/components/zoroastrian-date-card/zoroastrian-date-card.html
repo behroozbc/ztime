@@ -11,12 +11,12 @@
 
   @if (dayEvents().length) {
     <div class="mt-6 flex flex-wrap justify-center gap-3">
-      @for (event of dayEvents(); track event.key) {
+      @for (event of dayEvents(); track trackByEvent($index, event)) {
         <div
           class="grid gap-1 rounded-[14px] border border-[var(--mat-sys-outline-variant)] bg-[var(--mat-sys-surface-container-low)] px-4 py-2.5">
           <span class="event-name">{{ event.key | transloco }}</span>
-          @if (event.key + 'Description' | transloco) {
-            <span class="event-description">{{ event.key + 'Description' | transloco }}</span>
+          @if (event.descriptionKey | transloco) {
+            <span class="event-description">{{ event.descriptionKey | transloco }}</span>
           }
         </div>
       }

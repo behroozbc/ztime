@@ -19,8 +19,8 @@
   } @else if (isSegmentStart()) {
     <span class="start-day-label text-[var(--mat-sys-on-surface-variant)] text-[0.6rem] leading-[1.1]">{{ 'calendar.segmentStart' | transloco }}</span>
   }
-  @for (event of dayEvents(); track event.key) {
-    <span class="day-event-label max-w-full overflow-hidden rounded-full bg-[var(--mat-sys-tertiary-container)] px-[6px] py-px text-[var(--mat-sys-on-tertiary-container)] text-[0.625rem] font-semibold leading-[1.4] text-ellipsis whitespace-nowrap" [attr.title]="(event.key + 'Description' | transloco) || (event.key | transloco)">{{ event.key | transloco }}</span>
+  @for (event of dayEvents(); track trackByEvent($index, event)) {
+    <span class="day-event-label max-w-full overflow-hidden rounded-full bg-[var(--mat-sys-tertiary-container)] px-[6px] py-px text-[var(--mat-sys-on-tertiary-container)] text-[0.625rem] font-semibold leading-[1.4] text-ellipsis whitespace-nowrap" [attr.title]="(event.descriptionKey | transloco) || (event.key | transloco)">{{ event.key | transloco }}</span>
   }
   <span class="civil-date w-full text-[var(--mat-sys-on-surface-variant)] text-[0.625rem] leading-[1.25] whitespace-nowrap group-[.selected]:text-inherit group-[.selected]:opacity-80">{{ date() | datejs:'YYYY/MM/DD' }}</span>
   <span class="civil-date gregorian-date w-full text-[var(--mat-sys-on-surface-variant)] text-[0.625rem] leading-[1.25] whitespace-nowrap text-start group-[.selected]:text-inherit group-[.selected]:opacity-80" dir="ltr">

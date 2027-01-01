@@ -48,7 +48,14 @@
   "yearProgressLabel": "How much of the year has passed...",
   "events": {
     "nabar": "Nabor",
-    "nabarDescription": "A day of abstaining from meat"
+    "nabarDescription": "A day of abstaining from meat",
+    "gahambar": "Gahanbar",
+    "gahambarMidyozaramDescription": "Midyozaram Gahanbar (Creation of the Sky)",
+    "gahambarMidyushemDescription": "Midyushem Gahanbar (Creation of the Water)",
+    "gahambarPatishemDescription": "Patishahem Gahanbar (Creation of the Earth)",
+    "gahambarAyasramDescription": "Ayasram Gahanbar (Creation of the Plants)",
+    "gahambarMidyaramDescription": "Midyaram Gahanbar (Creation of the Animals)",
+    "gahambarHamspatiDescription": "Hamsapati Midyum Gahanbar (Creation of Humanity)"
   },
   "zoroastrianNames": {
     "days": {

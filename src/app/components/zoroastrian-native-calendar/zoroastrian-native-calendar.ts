@@ -1,7 +1,7 @@
 import { Component, computed, inject, input, signal } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { Dayjs } from 'dayjs';
-import { ZoroastrianDayEvent } from '../../Services/zoroastrian-day-event';
+import { ZoroastrianDayEvent, zoroastrianEventTrackBy } from '../../Services/zoroastrian-day-event';
 import { ZoroastrianDate } from '../../Services/zoroastrian-date';
 import { DatejsPipe } from '../../pipes/persian-date/datejs-pipe';
 import { ZoroastrianMonthCalendar } from './zoroastrian-month-calendar/zoroastrian-month-calendar';
@@ -57,4 +57,7 @@ export class ZoroastrianNativeCalendar {
   dayKey(date: Dayjs): string {
     return this.dateService.dayKey(date);
   }
+
+  /** کلید یکتا برای `track` در `@for` مناسبت‌ها. */
+  readonly trackByEvent = zoroastrianEventTrackBy;
 }

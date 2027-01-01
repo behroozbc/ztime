@@ -64,8 +64,8 @@
       @if (selectedDateEvents().length) {
         <span>
           <span class="text-[var(--mat-sys-on-surface-variant)]">{{ 'calendar.eventsLabel' | transloco }}:</span>
-          @for (event of selectedDateEvents(); track event.key) {
-            <span class="font-medium"> {{ event.key | transloco }}@if (event.key + 'Description' | transloco) { — {{ event.key + 'Description' | transloco }} }</span>
+          @for (event of selectedDateEvents(); track trackByEvent($index, event)) {
+            <span class="font-medium"> {{ event.key | transloco }}@if (event.descriptionKey | transloco) { — {{ event.descriptionKey | transloco }} }</span>
           }
         </span>
       }
