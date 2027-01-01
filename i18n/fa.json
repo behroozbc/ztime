@@ -48,7 +48,14 @@
   "yearProgressLabel": "چقدر از سال گذشته ...",
   "events": {
     "nabar": "نبر",
-    "nabarDescription": "روز پرهیز از خوردن گوشت"
+    "nabarDescription": "روز پرهیز از خوردن گوشت",
+    "gahambar": "گاهان بار",
+    "gahambarMidyozaramDescription": "چهره میدیوزرم گاه (پیدایش آسمان)",
+    "gahambarMidyushemDescription": "چهره میدیوشم گاه (پیدایش آب)",
+    "gahambarPatishemDescription": "چهره پاتیه شهیم گاه (پیدایش زمین)",
+    "gahambarAyasramDescription": "چهره ایاسرم گاه (پیدایش گیاهان)",
+    "gahambarMidyaramDescription": "چهره میدیاریم گاه (پیدایش جانوران)",
+    "gahambarHamspatiDescription": "چهره همس پت میدیم گاه (پیدایش انسان)"
   },
   "zoroastrianNames": {
     "days": {
